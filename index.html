@@ -1,0 +1,74 @@
+<style>
+    body {
+        margin:0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-family: Arial, sans-serif;
+
+        background: linear-gradient(135deg, #ffd6e7 0%, #fff0f6);
+        color: #6b3048;
+    }
+
+    .card {
+        background-color: #fff;
+        padding: 45px;
+        border-radius: 30px;
+        box-shadow: 0 15px 40px rgba(150, 70, 100, 0.2);
+        width: 400px;
+        max-width: 80%;
+        text-align: center;
+    }
+    p {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+    button {
+        padding: 14px 24px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 8px;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+    button:hover {
+        transform: scale(1.08);
+    }
+    button:first-of-type {
+        background-color: #ff6f9c;
+        color: white;
+    }
+    button:last-of-type {
+        background-color: #ffe1eb;
+        color: #a84d6b;
+    }
+</style>
+<div class="card">
+<h1>pssst...</h1>
+<p id="message">you wanna to know a secret baby girl?</p>
+<button onclick="sayYes()">Yes,tell me!!</button>
+<script>
+    function sayYes(_){
+        document.getElementById("message").innerText = "I love you my gumamela!!";
+    }
+</script>
+<button id="noButton" onclick="sayNo()">No, I don't wanna know</button>
+<script>
+    function sayNo(){
+        document.getElementById("message").innerText = "That's okie, I can tell you whenever:P";
+    }
+
+    const noButton = document.getElementById("noButton");
+    noButton.addEventListener("mouseover", function() {
+        const randomX = Math.floor(Math.random() * (window.innerWidth - noButton.offsetWidth));
+        const randomY = Math.floor(Math.random() * (window.innerHeight - noButton.offsetHeight));
+        noButton.style.position = "absolute";
+        noButton.style.left = randomX + "px";
+        noButton.style.top = randomY + "px";
+    });
+</script>
+</div>
